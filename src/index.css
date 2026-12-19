@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-display: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+  --font-body: "Noto Sans SC", sans-serif;
+
+  --color-night: #0b0e15;
+  --color-panel: #131826;
+  --color-panel2: #0e1320;
+  --color-line: #2a3350;
+  --color-fc-red: #e23b2e;
+  --color-fc-red-dark: #8c1a12;
+  --color-fc-gold: #f7b52c;
+  --color-fc-gold-light: #ffe9a8;
+  --color-fc-cyan: #39c5cf;
+  --color-fc-green: #43b047;
+  --color-fc-silver: #cfcfcf;
+  --color-ink: #e8ecf8;
+  --color-ink-dim: #8a94b8;
+}
+
+html,
+body {
+  background: #0b0e15;
+  color: #e8ecf8;
+  font-family: "Noto Sans SC", sans-serif;
+  min-height: 100%;
+}
+
+/* ---- pixel text helpers ---- */
+.font-pixel {
+  font-family: "Press Start 2P", monospace;
+}
+.font-display {
+  font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+}
+
+.logo-shadow {
+  text-shadow:
+    3px 3px 0 #8c1a12,
+    6px 6px 0 rgba(0, 0, 0, 0.85);
+}
+.cn-shadow {
+  text-shadow:
+    2px 2px 0 #3a0d08,
+    4px 4px 0 rgba(0, 0, 0, 0.8);
+}
+
+/* ---- pixel border panel with hard offset shadow ---- */
+.pixel-panel {
+  background: #131826;
+  border: 2px solid #2a3350;
+  box-shadow:
+    6px 6px 0 rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+.pixel-panel-header {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* ---- pixel button ---- */
+.pixel-btn {
+  font-family: "Press Start 2P", monospace;
+  border: 2px solid #000;
+  box-shadow: 0 4px 0 #000;
+  transition:
+    transform 90ms steps(2),
+    box-shadow 90ms steps(2),
+    filter 120ms;
+  image-rendering: pixelated;
+  user-select: none;
+}
+.pixel-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #000;
+}
+.pixel-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #000;
+}
+
+/* ---- keycaps ---- */
+.keycap {
+  font-family: "Press Start 2P", monospace;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  font-size: 10px;
+  color: #ffe9a8;
+  background: linear-gradient(#232b42, #161c2e);
+  border: 2px solid #000;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 #000;
+}
+
+/* ---- CRT screen effects ---- */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+}
+.crt-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 58%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+}
+.crt-glare {
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.02) 22%,
+    rgba(255, 255, 255, 0) 34%
+  );
+}
+
+canvas.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---- animations ---- */
+@keyframes blink-hard {
+  0%, 54% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+.blink-hard {
+  animation: blink-hard 1s steps(1) infinite;
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px 2px rgba(226, 59, 46, 0.9); }
+  50% { opacity: 0.55; box-shadow: 0 0 3px 1px rgba(226, 59, 46, 0.5); }
+}
+.led-pulse {
+  animation: led-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes stat-pop {
+  0% { transform: translateY(4px) scale(1.25); color: #ffe9a8; }
+  100% { transform: translateY(0) scale(1); }
+}
+.stat-pop {
+  animation: stat-pop 260ms steps(4);
+  display: inline-block;
+}
+
+@keyframes glow-drift {
+  0%, 100% { opacity: 0.5; transform: translate3d(0, 0, 0); }
+  50% { opacity: 0.9; transform: translate3d(0, -14px, 0); }
+}
+.glow-drift {
+  animation: glow-drift 7s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.scan-sweep {
+  animation: scan-sweep 8s linear infinite;
+}
+
+@keyframes marquee-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-x {
+  animation: marquee-x 22s linear infinite;
+}
+
+/* subtle pixel grid page backdrop */
+.page-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+::selection {
+  background: #e23b2e;
+  color: #ffe9a8;
+}
